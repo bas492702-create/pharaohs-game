@@ -9,6 +9,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.media.MediaPlayer;
 import android.os.Bundle;
@@ -461,12 +462,12 @@ public class Main extends Activity {
 
             // Button background
             p.setColor(Color.rgb(255, 215, 0));
-            c.drawRoundRect(new Rect(0, 0, w, h), 20, 20, p);
+            c.drawRoundRect(new RectF(0, 0, w, h), 20, 20, p);
             // Border
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(4);
             p.setColor(Color.rgb(180, 140, 0));
-            c.drawRoundRect(new Rect(2, 2, w - 2, h - 2), 20, 20, p);
+            c.drawRoundRect(new RectF(2, 2, w - 2, h - 2), 20, 20, p);
             p.setStyle(Paint.Style.FILL);
 
             // Text
@@ -565,7 +566,7 @@ public class Main extends Activity {
                 } else if (checkCollision(player, obs)) {
                     gameOver = true;
                     playSound(2); // hit
-                    createExplosion(player.x + player.width / 2, player.y + player.height / 2);
+                    createExplosion((int)(player.x + player.width / 2), (int)(player.y + player.height / 2));
                 }
             }
 
@@ -584,7 +585,7 @@ public class Main extends Activity {
                         saveHighScore();
                     }
                     playSound(1); // coin
-                    createSparkle(coin.x + coin.size / 2, coin.y + coin.size / 2);
+                    createSparkle((int)(coin.x + coin.size / 2), (int)(coin.y + coin.size / 2));
                 }
             }
 
@@ -865,7 +866,7 @@ public class Main extends Activity {
             Player(float x, float y) {
                 this.x = x;
                 this.y = y;
-                this.groundY = y;
+                this.groundY = (int) y;
             }
 
             void update(long delta) {
